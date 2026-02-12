@@ -463,6 +463,8 @@ export default function RootLayoutTest() {
           showGenomeNavigator={showGenomeNavigator}
           showNavBar={showNavBar}
           showToolBar={showToolBar}
+          onSessionUpdate= {(session:any) => {console.log(session)}}
+
         />
       </div>
     </div>
