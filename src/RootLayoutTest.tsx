@@ -12,14 +12,14 @@ interface TracksProps {
 
 export default function RootLayoutTest() {
   // Input values (what user is typing)
-  const [viewRegionInput, setViewRegionInput] = useState<string>(
-    "chr7:27053397-27373765"
+  const [viewRegionInput, setViewRegionInput] = useState<any>(
+    "chr7:27053397-27373765",
   );
 
   // Applied values (what gets passed to RootLayout)
-  const [viewRegion, setViewRegion] = useState<string | null | undefined>(
-    "chr7:27053397-27373765"
-  );
+  const [viewRegion, setViewRegion] = useState<any>({
+    genomeCoordinate: "chr7:27053397-27373765",
+  });
   const [genomeName, setGenomeName] = useState<string>("hg19");
   const [showGenomeNavigator, setShowGenomeNavigator] = useState<boolean>(true);
   const [showNavBar, setShowNavBar] = useState<boolean>(true);
@@ -95,7 +95,7 @@ export default function RootLayoutTest() {
       setTracks(trackSet2);
     }
   };
-
+  console.log(viewRegion);
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
       {/* Control Panel - Above */}
@@ -150,7 +150,7 @@ export default function RootLayoutTest() {
                 onChange={(e) => setViewRegionInput(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
-                    setViewRegion(viewRegionInput);
+                    setViewRegion({ genomeCoordinate: viewRegionInput });
                   }
                 }}
                 style={{
@@ -163,7 +163,9 @@ export default function RootLayoutTest() {
                 placeholder="chr7:27053397-27373765"
               />
               <button
-                onClick={() => setViewRegion(viewRegionInput)}
+                onClick={() =>
+                  setViewRegion({ genomeCoordinate: "chr7:27053397-27373765" })
+                }
                 title="Apply this view region"
                 style={{
                   padding: "6px 10px",
@@ -417,8 +419,8 @@ export default function RootLayoutTest() {
       {/* RootLayout Display */}
       <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
         <GenomeHub
-          storeConfig={{ storeId: "genome-1" }}
-          viewRegion={viewRegionInput}
+          storeConfig={{ storeId: "genome-1", enablePersistence: false }}
+          viewRegion={viewRegion}
           genomeName={genomeName}
           tracks={tracks}
           showGenomeNavigator={showGenomeNavigator}

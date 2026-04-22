@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { GenomeHub } from "wuepgg";
 import "wuepgg/style.css";
 interface TracksProps {
@@ -13,14 +13,14 @@ interface TracksProps {
 export default function RootLayoutTest2() {
   // Input values (what user is typing)
   const [viewRegionInput, setViewRegionInput] = useState<string>(
-    "chr7:27053397-27373765"
+    "chr7:27053397-27373765",
   );
 
   // Applied values (what gets passed to RootLayout)
   const [viewRegion, setViewRegion] = useState<string | null | undefined>(
-    "chr7:27053397-27373765"
+    "chr7:27053397-27373765",
   );
-  const [genomeName, setGenomeName] = useState<string>("hg19");
+  const [genomeName, setGenomeName] = useState<string>("hg38");
   const [showGenomeNavigator, setShowGenomeNavigator] = useState<boolean>(true);
   const [showNavBar, setShowNavBar] = useState<boolean>(true);
   const [showToolBar, setShowToolBar] = useState<boolean>(true);
@@ -73,16 +73,19 @@ export default function RootLayoutTest2() {
       },
     },
   ];
-  const trackSet3: TracksProps[] = [
-    {
-      type: "ruler",
-      name: "Ruler",
-    },
-    {
-      type: "geneAnnotation",
-      name: "refGene",
-    },
-  ];
+  const trackSet3: TracksProps[] = useMemo(
+    () => [
+      {
+        type: "ruler",
+        name: "Ruler",
+      },
+      {
+        type: "geneannotation",
+        name: "refGene",
+      },
+    ],
+    [],
+  );
   const [selectedTrackSet, setSelectedTrackSet] = useState<string>("trackSet2");
   const [tracks, setTracks] = useState<TracksProps[]>(trackSet2);
 
@@ -226,7 +229,7 @@ export default function RootLayoutTest2() {
               <option value="hg19">hg19</option>
               <option value="hg38">hg38</option>
               <option value="mm10">mm10</option>
-              <option value="dm6">dm6</option>
+              <option value="t2t-chm13-v2.0">t2t </option>
             </select>
           </div>
 
@@ -440,7 +443,7 @@ export default function RootLayoutTest2() {
           <GenomeHub
             storeConfig={{ storeId: "genome-3" }}
             viewRegion={viewRegionInput}
-            genomeName={genomeName}
+            genomeName={"t2t-chm13-v2.0"}
             tracks={trackSet3}
             showGenomeNavigator={showGenomeNavigator}
             showNavBar={showNavBar}
