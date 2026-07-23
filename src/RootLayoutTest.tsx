@@ -1,9 +1,7 @@
 import { useState } from "react";
 
-
-import { GenomeHub } from "wuepgg";
+import { GenomeHub, useSessionData } from "wuepgg";
 import "wuepgg/style.css";
-
 
 interface TracksProps {
   url?: string;
@@ -13,112 +11,82 @@ interface TracksProps {
   showOnHubLoad?: boolean;
   metadata?: { [key: string]: any };
 }
-
+const key = { storeId: "genome-1" };
 export default function RootLayoutTest() {
   // Input values (what user is typing)
   const [viewRegionInput, setViewRegionInput] = useState<string>(
-    "chr7:27053397-27373765"
+    "chr7:27053397-27373765",
   );
 
+  function GetSessionData() {
+    const session = useSessionData();
+    console.log(session);
+  }
   // Applied values (what gets passed to RootLayout)
-  const [viewRegion, setViewRegion] = useState<string | null | undefined>(
-    "chr7:27053397-27373765"
-  );
+  const [viewRegion, setViewRegion] = useState<any>({
+    genomeCoordinate: "chr7:27053397-27373765",
+  });
   const [genomeName, setGenomeName] = useState<string>("hg19");
   const [showGenomeNavigator, setShowGenomeNavigator] = useState<boolean>(true);
   const [showNavBar, setShowNavBar] = useState<boolean>(true);
   const [showToolBar, setShowToolBar] = useState<boolean>(true);
 
-  // Define track sets
-  const trackSet1: TracksProps[] = [
+  const trackSet1 = [
     {
       type: "ruler",
       name: "Ruler",
     },
     {
-      url: "https://vizhub.wustl.edu/hubSample/hg19/GSM429321.bigWig",
-      name: "testbig",
-      type: "bigwig",
+      type: "geneAnnotation",
+      name: "gencodeV47",
+      genome: "hg19",
+      options: {
+        maxRows: 10,
+      },
     },
-
     {
-      name: "gencodeV47",
-      type: "geneannotation",
+      type: "geneAnnotation",
+      name: "refGene",
+      genome: "hg19",
+      options: {
+        maxRows: 10,
+      },
     },
+    {
+      name: "RGC RNA",
+      type: "bigwig",
+      url: "https://epigenome.wustl.edu/EyeEpigenome/data/ATAC_50bs/RGC.RPKM.bw",
+      metadata: { cell: "RGC", assay: "ATAC" },
 
-        {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },    {
-      name: "gencodeV47",
-      type: "geneannotation",
+      options: { group: 2, label: "RGC ATAC" },
+      showOnHubLoad: true,
+    },
+    {
+      name: "RGC RNA2",
+      type: "bigwig",
+      url: "https://epigenome.wustl.edu/EyeEpigenome/data/RNA_50bs/RGC.RPKM.bw",
+      options: { group: 1, label: "RGC RNA" },
+      showOnHubLoad: true,
+      metadata: { cell: "RGC", assay: "RNA" },
     },
   ];
+  const trackSet2 = [
+    {
+      name: "RGC RNA",
+      type: "bigwig",
+      url: "https://epigenome.wustl.edu/EyeEpigenome/data/ATAC_50bs/RGC.RPKM.bw",
+      metadata: { cell: "RGC", assay: "ATAC" },
 
-  const trackSet2: TracksProps[] = [
-    {
-      type: "ruler",
-      name: "Ruler",
+      options: { group: 2, label: "RGC ATAC" },
+      showOnHubLoad: true,
     },
     {
-      type: "bigbed",
-      name: "test bigbed",
-      url: "https://vizhub.wustl.edu/hubSample/hg19/bigBed1",
-    },
-    {
-      type: "bed",
-      name: "mm10 bed",
-      url: "https://epgg-test.wustl.edu/d/mm10/mm10_cpgIslands.bed.gz",
-    },
-    {
-      type: "dynseq",
-      name: "example dynseq",
-      url: "https://target.wustl.edu/dli/tmp/deeplift.example.bw",
-      options: {
-        color: "blue",
-        height: 100,
-      },
-    },
-    {
-      type: "methylc",
-      name: "H1",
-      url: "https://vizhub.wustl.edu/public/hg19/methylc2/h1.liftedtohg19.gz",
-      options: {
-        label: "Methylation",
-        colorsForContext: {
-          CG: { color: "#648bd8", background: "#d9d9d9" },
-          CHG: { color: "#ff944d", background: "#ffe0cc" },
-          CHH: { color: "#ff00ff", background: "#ffe5ff" },
-        },
-
-      },
+      name: "RGC RNA2",
+      type: "bigwig",
+      url: "https://epigenome.wustl.edu/EyeEpigenome/data/RNA_50bs/RGC.RPKM.bw",
+      options: { group: 1, label: "RGC RNA" },
+      showOnHubLoad: true,
+      metadata: { cell: "RGC", assay: "RNA" },
     },
   ];
 
@@ -189,7 +157,7 @@ export default function RootLayoutTest() {
                 onChange={(e) => setViewRegionInput(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
-                    setViewRegion(viewRegionInput);
+                    setViewRegion({ genomeCoordinate: viewRegionInput });
                   }
                 }}
                 style={{
@@ -202,7 +170,9 @@ export default function RootLayoutTest() {
                 placeholder="chr7:27053397-27373765"
               />
               <button
-                onClick={() => setViewRegion(viewRegionInput)}
+                onClick={() =>
+                  setViewRegion({ genomeCoordinate: viewRegionInput })
+                }
                 title="Apply this view region"
                 style={{
                   padding: "6px 10px",
@@ -388,6 +358,25 @@ export default function RootLayoutTest() {
             </label>
           </div>
 
+          {/* Get Session Data */}
+          <div style={{ flex: "0 1 auto" }}>
+            <button
+              onClick={GetSessionData}
+              style={{
+                padding: "6px 12px",
+                fontSize: "11px",
+                backgroundColor: "#6f42c1",
+                color: "white",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+                fontWeight: "600",
+              }}
+            >
+              Get Session Data
+            </button>
+          </div>
+
           {/* Quick Actions */}
           <div style={{ flex: "0 1 auto", display: "flex", gap: "6px" }}>
             <button
@@ -454,19 +443,19 @@ export default function RootLayoutTest() {
       </div>
 
       {/* RootLayout Display */}
-        <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
-        <GenomeHub
-          storeConfig={{ storeId: "genome-1" }}
-          viewRegion={viewRegionInput}
-          genomeName={genomeName}
-          tracks={tracks}
-          showGenomeNavigator={showGenomeNavigator}
-          showNavBar={showNavBar}
-          showToolBar={showToolBar}
-          onSessionUpdate= {(session:any) => {console.log(session)}}
 
-        />
-      </div>
+      <GenomeHub
+        storeConfig={key}
+        viewRegion={viewRegion}
+        genomeName={genomeName}
+        tracks={tracks}
+        // showGenomeNavigator={showGenomeNavigator}
+        // showNavBar={showNavBar}
+        // showToolBar={showToolBar}
+        // onSessionUpdate={(session: any) => {
+        //   console.log(session);
+        // }}
+      />
     </div>
   );
 }

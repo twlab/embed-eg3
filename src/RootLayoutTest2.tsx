@@ -105,7 +105,7 @@ export default function RootLayoutTest2() {
           padding: "16px 20px",
           backgroundColor: "#f5f5f5",
           borderBottom: "2px solid #ddd",
-          maxHeight: "25vh",
+   
           overflowY: "auto",
           fontFamily: "sans-serif",
           boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
@@ -447,7 +447,7 @@ export default function RootLayoutTest2() {
               - showToolBar: boolean, true/false
           */}
           <GenomeHub
-            storeConfig={{ storeId: "genome-3" }}
+            storeConfig={{ storeId: "genome-2" }}
             viewRegion={viewRegionInput}
             genomeName={genomeName}
             tracks={trackSet3}

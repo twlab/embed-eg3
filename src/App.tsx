@@ -9,24 +9,10 @@ function App() {
   return (
     <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
       <h1 style={{ fontSize: "36px", fontWeight: "bold" }}>
-        Browser embedding example
+        Welcome to the Wuepgg Package/Embedded Test
       </h1>
-      <Tabs forceRenderTabPanel={true}>
-        <TabList>
-          <Tab>Entire Browser</Tab>
-          <Tab>Entire Browser2</Tab>
-          <Tab>Track Components</Tab>
-        </TabList>
-        <TabPanel>                                                                       
-          <RootLayoutTest />
-        </TabPanel>
-        <TabPanel>
-          <RootLayoutTest2 />
-        </TabPanel>
-        <TabPanel>
-          <GenomeViewerTest />
-        </TabPanel>
-      </Tabs>
+
+      <RootLayoutTest />
     </div>
   );
 }
