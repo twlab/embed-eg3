@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GenomeViewer } from "wuepgg/viewer";
+import { GenomeViewer } from "@twlab/eg/viewer";
 
 const genes = [
   { symbol: "TP53", name: "Tumor protein p53", region: "chr17:7660000-7690000" },

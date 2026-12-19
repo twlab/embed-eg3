@@ -11,7 +11,7 @@ Add an interactive genome view to a gene page. Start with TP53 on human hg38, sw
 
 ## Run the examples
 
-Use Node.js 22 and npm. The repository includes [the v63 preview](vendor/README.md), so you can run it without an npm account or a separate EG3 checkout.
+Use Node.js 22 and npm. The examples install [`@twlab/eg`](https://www.npmjs.com/package/@twlab/eg) 64.0.0 from the public npm registry. You can run them without an npm account or a separate EG3 checkout.
 
 ```sh
 git clone https://github.com/twlab/embed-eg3.git
@@ -38,16 +38,16 @@ The [click-to-load example](public/iframe.html) waits for a visitor to click **E
 
 ## JavaScript without a build step
 
-From this repository, extract the standalone files and serve them locally. You can skip Node.js and npm entirely for this example.
+Download the [standalone package](https://registry.npmjs.org/@twlab/eg/-/eg-64.0.0.tgz) and extract just the demo files. This example runs without Node.js, npm or a bundler.
 
 ```sh
 mkdir -p gene-demo
-tar -xzf vendor/wuepgg-63.0.0-preview.3.tgz -C gene-demo --strip-components=1 \
-  package/index.html package/embed.js package/gencode-v50-hg38.json package/LICENSE.txt
+tar -xzf eg-64.0.0.tgz -C gene-demo --strip-components=1 \
+  package/index.html package/embed.js package/gencode-v50-hg38.json package/LICENSE.txt package/THIRD_PARTY_NOTICES.txt
 python3 -m http.server 8000 --bind 127.0.0.1 --directory gene-demo
 ```
 
-Visit [the local gene explorer](http://127.0.0.1:8000/). For your own site, copy `embed.js`, the [hub JSON](public/javascript/gencode-v50-hg38.json) and `LICENSE.txt` next to your page. Serve the files over HTTPS or localhost.
+Visit [the local gene explorer](http://127.0.0.1:8000/). For your own site, copy `embed.js`, the [hub JSON](public/javascript/gencode-v50-hg38.json), `LICENSE.txt` and `THIRD_PARTY_NOTICES.txt` next to your page. Serve the files over HTTPS or localhost.
 
 ```html
 <button id="egfr" disabled>Show EGFR</button>
@@ -66,14 +66,14 @@ Visit [the local gene explorer](http://127.0.0.1:8000/). For your own site, copy
 </script>
 ```
 
-For a single-page application, subscribe with `viewer.on("regionChange", callback)` and call the returned function to unsubscribe. Call `viewer.destroy()` when removing the viewer.
+If your site uses a bundler, run `npm install @twlab/eg` and use `import { createBrowser } from "@twlab/eg/embed"`. For a single-page application, subscribe with `viewer.on("regionChange", callback)` and call the returned function to unsubscribe. Call `viewer.destroy()` when removing the viewer.
 
 ## React 18 or 19
 
-In an existing React app, save [the preview package](vendor/wuepgg-63.0.0-preview.3.tgz) in your project and run `npm install ./wuepgg-63.0.0-preview.3.tgz`. Copy [the hub](public/javascript/gencode-v50-hg38.json) into your site's public directory. The example below assumes that directory is served at the site root.
+In an existing React app, run `npm install @twlab/eg`. Copy [the hub](public/javascript/gencode-v50-hg38.json) into your site's public directory. The example below assumes that directory is served at the site root.
 
 ```jsx
-import { GenomeViewer } from "wuepgg/viewer";
+import { GenomeViewer } from "@twlab/eg/viewer";
 
 export function GenePanel({ position = "chr17:7660000-7690000" }) {
   return (
@@ -89,7 +89,7 @@ export function GenePanel({ position = "chr17:7660000-7690000" }) {
 
 Change `position` when someone selects a row in your database. The [working panel](src/GenePanel.tsx) also updates the host page after a pan, zoom or transcript selection.
 
-For the [full browser](src/FullBrowser.tsx), import `GenomeHub` from `wuepgg/browser` and add `import "wuepgg/style.css"`. Use `onSessionUpdate` to read the assembly, position and track list. The callback can receive `null` before a session opens. Each embed has its own in-memory state by default.
+For the [full browser](src/FullBrowser.tsx), import `GenomeHub` from `@twlab/eg/browser` and add `import "@twlab/eg/style.css"`. Use `onSessionUpdate` to read the assembly, position and track list. The callback can receive `null` before a session opens. Each embed has its own in-memory state by default.
 
 ## Use your own data
 
@@ -107,8 +107,8 @@ npm run build
 npm run preview
 ```
 
-Serve the contents of `dist/` together, including the JavaScript example and license. Relative paths support hosting under a subdirectory. For Yarn Classic, use `yarn install --frozen-lockfile` and `yarn dev` instead of the npm setup.
+Serve the contents of `dist/` together, including the JavaScript example, license and third-party notices. Relative paths support hosting under a subdirectory. For Yarn Classic, use `yarn install --frozen-lockfile` and `yarn dev` instead of the npm setup.
 
 ## Package and license
 
-The preview is pinned locally because the older registry package lacks these entry points. Keep the [WashU license](vendor/LICENSE.txt) with redistributed copies. See [package provenance and update instructions](vendor/README.md) for the source and checksum.
+Keep the [WashU license](vendor/LICENSE.txt) and `THIRD_PARTY_NOTICES.txt` with redistributed copies. See [package provenance and update instructions](vendor/README.md) for the source and how to check the installed version.

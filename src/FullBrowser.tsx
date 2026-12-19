@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { GenomeHub, type SessionData } from "wuepgg/browser";
-import "wuepgg/style.css";
+import { GenomeHub, type SessionData } from "@twlab/eg/browser";
+import "@twlab/eg/style.css";
 
 const ruler = [{ type: "ruler", name: "Ruler" }];
 const panels = [
