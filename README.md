@@ -1,136 +1,114 @@
-# WashU Epigenome Browser embedding code boilerplate
+# Embed the WashU Epigenome Browser
 
-## Installation
+Add an interactive genome view to a gene page. Start with TP53 on human hg38, switch to EGFR or BRCA1, or search GENCODE v50 and jump to a specific transcript.
+
+| I want to… | Start with |
+| --- | --- |
+| Show the hosted WashU site at a public locus | [HTML iframe](public/iframe.html) |
+| Control the region from my own page without React | [JavaScript and `createBrowser`](public/javascript/index.html) |
+| Add a lightweight React panel to a gene page | [React and `GenomeViewer`](src/GenePanel.tsx) |
+| Include the full track menus, tools and session callbacks | [React and `GenomeHub`](src/FullBrowser.tsx) |
+
+## Run the examples
+
+Use Node.js 22 and npm. The repository includes [the v63 preview](vendor/README.md), so you can run it without an npm account or a separate EG3 checkout.
 
 ```sh
-yarn add wuepgg
+git clone https://github.com/twlab/embed-eg3.git
+cd embed-eg3
+npm ci
+npm run dev
 ```
 
-or
+Open the local URL printed by Vite. Choose **EGFR**, select **Find gene**, search for **TP53**, then choose a transcript. The position and **Open region in WashU** link follow the viewer. The full React browser loads only when you open its example.
+
+![React gene panel showing TP53 transcripts in GENCODE v50 on hg38](docs/gene-panel.png)
+
+## HTML iframe
+
+Paste this into a public page. The hosted Browser handles its own navigation. Use JavaScript or React below if your page needs to read the current position.
+
+```html
+<iframe title="TP53 on hg38" loading="lazy" referrerpolicy="no-referrer"
+  src="https://epigenomegateway.wustl.edu/browser/?genome=hg38&amp;position=chr17:7660000-7690000"
+  style="width:100%;height:650px;border:0"></iframe>
+```
+
+The [click-to-load example](public/iframe.html) waits for a visitor to click **Explore TP53** before contacting WashU. It also works as a single HTML file.
+
+## JavaScript without a build step
+
+From this repository, extract the standalone files and serve them locally. You can skip Node.js and npm entirely for this example.
 
 ```sh
-npm install --save wuepgg
+mkdir -p gene-demo
+tar -xzf vendor/wuepgg-63.0.0-preview.3.tgz -C gene-demo --strip-components=1 \
+  package/index.html package/embed.js package/gencode-v50-hg38.json package/LICENSE.txt
+python3 -m http.server 8000 --bind 127.0.0.1 --directory gene-demo
 ```
 
-## Basic Example
+Visit [the local gene explorer](http://127.0.0.1:8000/). For your own site, copy `embed.js`, the [hub JSON](public/javascript/gencode-v50-hg38.json) and `LICENSE.txt` next to your page. Serve the files over HTTPS or localhost.
 
-### Render some tracks with URLs
+```html
+<button id="egfr" disabled>Show EGFR</button>
+<div id="viewer"></div>
+<script type="module">
+  import { createBrowser } from "./embed.js";
+
+  const viewer = await createBrowser(document.querySelector("#viewer"), {
+    genomeName: "hg38",
+    viewRegion: "chr17:7660000-7690000",
+    dataHub: "./gencode-v50-hg38.json",
+  });
+  const button = document.querySelector("#egfr");
+  button.onclick = () => viewer.setRegion("chr7:55000000-55220000");
+  button.disabled = false;
+</script>
+```
+
+For a single-page application, subscribe with `viewer.on("regionChange", callback)` and call the returned function to unsubscribe. Call `viewer.destroy()` when removing the viewer.
+
+## React 18 or 19
+
+In an existing React app, save [the preview package](vendor/wuepgg-63.0.0-preview.3.tgz) in your project and run `npm install ./wuepgg-63.0.0-preview.3.tgz`. Copy [the hub](public/javascript/gencode-v50-hg38.json) into your site's public directory. The example below assumes that directory is served at the site root.
 
 ```jsx
-import { GenomeViewer } from "wuepgg";
+import { GenomeViewer } from "wuepgg/viewer";
+
+export function GenePanel({ position = "chr17:7660000-7690000" }) {
+  return (
+    <GenomeViewer
+      genomeName="hg38"
+      viewRegion={position}
+      dataHub="/gencode-v50-hg38.json"
+      onRegionChange={view => console.log(view.viewRegion)}
+    />
+  );
+}
 ```
 
-```jsx
-<GenomeViewer
-  viewRegion="chr7:27181545-27245617"
-  tracks={[
-    {
-      url: "https://hicfiles.s3.amazonaws.com/hiseq/gm12878/in-situ/combined.hic",
-      name: "hictest",
-      type: "hic",
-    },
-    {
-      url: "https://vizhub.wustl.edu/hubSample/hg19/bam1.bam",
-      name: "bamtest",
-      type: "bam",
-    },
-    {
-      name: "gencodeV47",
-      type: "geneannotation",
-    },
-  ]}
-  genomeName="hg19"
-/>
+Change `position` when someone selects a row in your database. The [working panel](src/GenePanel.tsx) also updates the host page after a pan, zoom or transcript selection.
+
+For the [full browser](src/FullBrowser.tsx), import `GenomeHub` from `wuepgg/browser` and add `import "wuepgg/style.css"`. Use `onSessionUpdate` to read the assembly, position and track list. The callback can receive `null` before a session opens. Each embed has its own in-memory state by default.
+
+## Use your own data
+
+- Change the assembly, coordinates and tracks together. The included GENCODE v50 hub is for hg38. Coordinates use a one-based inclusive interval. For a BED interval, add one to the start and leave the end unchanged.
+- Edit [the hub JSON](public/javascript/gencode-v50-hg38.json). Set `showOnHubLoad` on the tracks you want to display. The refBed track uses a Tabix index for region queries and `options.searchIndex` for name search.
+- The examples fetch public assembly and track data over the network. Your data host must allow [cross-origin requests and byte ranges](https://github.com/twlab/eg3/blob/main/docs/docs/tracks/file-tracks.md#configure-your-web-server-to-enable-cors). Keep private URLs out of public hubs and iframe query strings.
+
+See the [EG3 embedding guide](https://github.com/twlab/eg3/blob/main/docs/docs/embedding.md) for custom assemblies, API options and store sharing.
+
+## Build a static site
+
+```sh
+npm run lint
+npm run build
+npm run preview
 ```
 
-See below for the full list of supported parameters.
+Serve the contents of `dist/` together, including the JavaScript example and license. Relative paths support hosting under a subdirectory. For Yarn Classic, use `yarn install --frozen-lockfile` and `yarn dev` instead of the npm setup.
 
-### Render the entire browser as a react component
+## Package and license
 
-```jsx
-import { GenomeHub } from "wuepgg";
-```
-
-```jsx
-<GenomeHub />
-```
-
-Render the browser's landing page where user can choose a genome
-to view
-
-## API Reference
-
-### GenomeViewer
-
-A React component for visualizing genomes
-
-**Props:**
-
-- **genomeName** (`string`, required)  
-  Name of the genome to display (e.g., `"hg38"`, `"mm10"`).  
-  Example: `"hg38"`
-
-- **tracks** (`TracksProps[]`, required)  
-  An array of track configuration objects. Each object describes a data track to display in the viewer.
-
-  **TypeScript interface:**
-
-  ```ts
-  interface TracksProps {
-    url?: string; // Optional: Data file URL, (track types such as geneannotation, ruler do not need a URL)
-    name?: string; // Optional: Legend display name
-    options?: { [key: string]: any }; // Optional: Track-specific options (e.g., color)
-    type: string; // Required: Track type (e.g., "ruler", "bam", "hic", "geneannotation", "bigwig", "longrange"...)
-  }
-  ```
-
-  **Example:**
-
-  ```json
-  [
-    {
-      "type": "track_type1",
-      "name": "track_name1",
-      "url": "track_url1",
-      "options": {}
-    },
-    {
-      "type": "track_type2",
-      "name": "track_name2",
-      "url": "track_url2",
-      "options": {}
-    }
-  ]
-  ```
-
-  For more details on track formatting, see the [Epigenome Gateway Datahub documentation](https://epigenomegateway.readthedocs.io/en/latest/datahub.html).
-
-- **viewRegion** (`string`, optional)  
-  Genomic region to display, as a string.
-
-  **Template:**
-
-  ```
-  "chr<chromosome>:<start>-<end>"
-  ```
-
-  **Example:**
-
-  ```
-  "chr7:27053397-27373765"
-  ```
-
-  _Default:_ Uses the genomeConfig’s default region if not provided.
-
-- **windowWidth** (`number`, optional)  
-  Width of the genome viewer in pixels.  
-  Default: `1200`
-
-- **customGenome** (`any`, optional)  
-  Optional custom genome object if the user created their own genome matching the current formatting.
-
-### GenomeHub
-
-A React component that renders the full genome browser interface.  
-No props are required.  
-Future updates will add options for customizing the appearance and behavior of the browser.
+The preview is pinned locally because the older registry package lacks these entry points. Keep the [WashU license](vendor/LICENSE.txt) with redistributed copies. See [package provenance and update instructions](vendor/README.md) for the source and checksum.

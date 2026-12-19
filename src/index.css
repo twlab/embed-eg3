@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  background: #f6f8fa;
+  color: #19354a;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+.wrap {
+  width: min(1220px, 92%);
+  margin: auto;
+}
+.masthead {
+  background: white;
+  border-bottom: 1px solid #cbd8df;
+}
+.masthead > div, .example-heading, .readout, .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.masthead > div { padding: 20px 0 12px; }
+.masthead a, .readout a { color: #096574; text-underline-offset: 4px; font-size: .92rem; }
+.masthead .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.18rem;
+  letter-spacing: -.035em;
+  font-weight: 700;
+  color: #17394b;
+  text-decoration: none;
+}
+.brand svg { color: #097a82; }
+.masthead nav { display: flex; flex-wrap: wrap; column-gap: clamp(14px, 3vw, 36px); }
+.masthead nav a {
+  padding: 12px 0;
+  color: #506779;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  font-weight: 550;
+}
+.masthead nav a:hover { color: #0b4653; border-color: #98c0c7; }
+.masthead a[aria-current] { color: #066170; border-color: #087780; }
+.example-heading { margin: clamp(20px, 4vw, 42px) 0 24px; }
+.example-heading h1 { margin: 6px 0 1px; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.04em; }
+.example-heading p { margin: 0; color: #506779; }
+.example-heading .assembly { font-size: .85rem; font-weight: 600; color: #096574; }
+.gene-buttons { display: flex; gap: 8px; }
+.gene-buttons button {
+  font: 600 .93rem system-ui, sans-serif;
+  border: 1px solid #aec4cf;
+  border-radius: 6px;
+  color: #23455b;
+  background: white;
+  cursor: pointer;
+  padding: 9px clamp(10px, 2vw, 18px);
+}
+.gene-buttons button:hover { border-color: #087780; }
+.gene-buttons button[aria-pressed=true] { color: white; background: #086675; border-color: #086675; }
+.controls { font-size: .92rem; gap: 8px 16px; }
+.controls label, .controls input { cursor: pointer; accent-color: #086675; }
+.panel {
+  min-height: 150px;
+  background: white;
+  border-radius: 7px;
+  box-shadow: 0 1px 4px #18365212;
+  border: 1px solid #cfdae1;
+}
+.panel > [role=status], .panel > [role=alert] { padding: 20px; }
+.readout, .tip { margin: 18px 0; font-size: .92rem; color: #506779; }
+.readout output { font: 14px ui-monospace, monospace; overflow-wrap: anywhere; }
+.tip { padding-top: 18px; border-top: 1px solid #d7e0e6; }
+@media (max-width: 600px) {
+  .masthead .brand { font-size: 1.02rem; gap: 8px; }
+  .masthead nav { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .masthead nav a { padding: 7px 0; }
+}
