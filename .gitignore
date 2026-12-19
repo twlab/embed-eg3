@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# The standalone runtime is copied from the pinned package.
+/public/javascript/embed.js
+/public/javascript/LICENSE.txt
