@@ -26,3 +26,4 @@ dist-ssr
 # The standalone runtime is copied from the pinned package.
 /public/javascript/embed.js
 /public/javascript/LICENSE.txt
+/public/javascript/THIRD_PARTY_NOTICES.txt

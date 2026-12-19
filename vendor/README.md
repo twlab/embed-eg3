@@ -1,13 +1,12 @@
-# EG3 embedding preview
+# EG3 embedding package
 
-This folder contains the unmodified `wuepgg@63.0.0-preview.3` tarball built from [twlab/eg3 at 403a731a0](https://github.com/twlab/eg3/tree/403a731a0ada18d83935c5910c1a4735d384aa84). The package includes its [WashU license](LICENSE.txt). Both lockfiles reference the same local archive. No registry credentials are needed.
+The examples use [`@twlab/eg` on npm](https://www.npmjs.com/package/@twlab/eg), built from [twlab/eg3](https://github.com/twlab/eg3/tree/main/eg-browser/embed). Both lockfiles record the version and integrity of the published package. Run `npm ls @twlab/eg` to check the local installation.
 
-The SHA-256 of the included tarball is `4f3d3db180e97de6e2175ddfd41c1ccc3d36f438a3ba4cf271e4051af359b8a6`.
+The [WashU license](LICENSE.txt) is kept here for reference. The development and production builds copy the installed package’s license and third-party notices alongside `embed.js` in the JavaScript example.
 
-## Refresh the preview
+## Update the examples
 
-1. From the EG3 source repository, run `yarn install --frozen-lockfile`, `yarn package:embed` and `yarn test:embed` with Node.js 22 and Chrome.
-2. Copy the new versioned archive from `docs/static/downloads/embed/` into this directory. Run `npm install ./vendor/<new-package>.tgz` in the example repository and refresh both lockfiles. Check the examples and license against the packaged files. Update the source revision, checksum and README commands.
-3. Run `npm ci`, `npm run lint`, `npm run build` and `npm run preview`. Also test `npm run dev` with React Strict Mode enabled. Select EGFR, search for TP53, choose a transcript and check that the host position changes. In the full browser, toggle GENCODE and check that the track count changes. Test JavaScript navigation and the iframe button.
-
-Once the same entry points are available on npm, install that exact published version of `wuepgg`, refresh the lockfiles, update the standalone download instructions and remove the temporary archive. Keep the license with the examples.
+1. Replace 64.0.0 in `npm install --save-exact @twlab/eg@64.0.0` with the new release number and run it. Run `yarn install` with Yarn Classic to refresh the second lockfile. Check both diffs for the same version and integrity.
+2. Update the version and archive link in the main README. Check that `vendor/LICENSE.txt` still matches the installed license.
+3. Run `npm ci`, `npm run lint`, `npm run build` and `npm run preview`. Also test `npm run dev` with React Strict Mode enabled.
+4. Select EGFR, search for TP53, choose a transcript and check that the host position changes. In the full browser, toggle GENCODE and check that the track count changes. Test JavaScript navigation and the iframe button.

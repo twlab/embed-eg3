@@ -1,6 +1,6 @@
 import { copyFileSync } from "node:fs";
 
-// Keep the plain HTML example portable, including its distribution license.
-for (const file of ["embed.js", "LICENSE.txt"]) {
-  copyFileSync("node_modules/wuepgg/" + file, "public/javascript/" + file);
+// Keep the plain HTML example portable, including the license and dependency notices.
+for (const file of ["embed.js", "LICENSE.txt", "THIRD_PARTY_NOTICES.txt"]) {
+  copyFileSync("node_modules/@twlab/eg/" + file, "public/javascript/" + file);
 }
