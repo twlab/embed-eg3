@@ -300,10 +300,10 @@
   resolved "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.59.0.tgz"
   integrity sha512-W2Psnbh1J8ZJw0xKAd8zdNgF9HRLkdWwwdWqubSVk0pUuQkoHnv7rx4GiF9rT4t5DIZGAsConRE3AxCdJ4m8rg==
 
-"@twlab/eg@64.0.0":
-  version "64.0.0"
-  resolved "https://registry.npmjs.org/@twlab/eg/-/eg-64.0.0.tgz"
-  integrity sha512-ogzXaENZe9h9wCPNr612YDUwsnG0hzvPz4siVJU3j8e3kCVOojWI8nZzWGLNE7spb+ttkOfsG49tRE+WuQv52g==
+"@twlab/eg@64.1.0":
+  version "64.1.0"
+  resolved "https://registry.npmjs.org/@twlab/eg/-/eg-64.1.0.tgz"
+  integrity sha512-2jup/UeokiMTW/EmQS4mCO4xovMcakOZBHT5VloJobDaPDnl+vqBhgvZkI+d2VBuMCYGwqBc4zUUAvRoQK/P0w==
 
 "@types/babel__core@^7.20.5":
   version "7.20.5"
