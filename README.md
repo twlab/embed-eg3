@@ -11,7 +11,7 @@ Add an interactive genome view to a gene page. Start with TP53 on human hg38, sw
 
 ## Run the examples
 
-Use Node.js 22 and npm. The examples install [`@twlab/eg`](https://www.npmjs.com/package/@twlab/eg) 64.0.0 from the public npm registry. You can run them without an npm account or a separate EG3 checkout.
+Use Node.js 22 and npm. The examples install [`@twlab/eg`](https://www.npmjs.com/package/@twlab/eg) 64.1.0 from the public npm registry. You can run them without an npm account or a separate EG3 checkout.
 
 ```sh
 git clone https://github.com/twlab/embed-eg3.git
@@ -23,6 +23,15 @@ npm run dev
 Open the local URL printed by Vite. Choose **EGFR**, select **Find gene**, search for **TP53**, then choose a transcript. The position and **Open region in WashU** link follow the viewer. The full React browser loads only when you open its example.
 
 ![React gene panel showing TP53 transcripts in GENCODE v50 on hg38](docs/gene-panel.png)
+
+## Choose a viewer
+
+The React panel and JavaScript example use **Basic**. It supports navigation, gene search and common tracks such as refBed and bigWig. For dynamic tracks, use the standard import with the same options and callbacks. For linked 3D views or genome alignments, use the full browser.
+
+| Project | Basic (64.1.0 or later) | Standard |
+| --- | --- | --- |
+| React with `GenomeViewer` | `@twlab/eg/viewer/basic` | `@twlab/eg/viewer` |
+| JavaScript with `createBrowser` | `@twlab/eg/embed/basic` | `@twlab/eg/embed` |
 
 ## HTML iframe
 
@@ -38,14 +47,19 @@ The [click-to-load example](public/iframe.html) waits for a visitor to click **E
 
 ## JavaScript without a build step
 
-Download the [standalone package](https://registry.npmjs.org/@twlab/eg/-/eg-64.0.0.tgz) and extract just the demo files. This example runs without Node.js, npm or a bundler.
+For a working gene page without Node.js or npm, visit the [Basic viewer section of the guide](https://epgg.github.io/embedding#basic-javascript-viewer). Extract the Basic ZIP and serve the folder over HTTPS or localhost. Both viewer ZIPs use the same HTML.
+
+To use the exact version in this repository, download the [64.1.0 npm archive](https://registry.npmjs.org/@twlab/eg/-/eg-64.1.0.tgz) and extract the demo files.
 
 ```sh
 mkdir -p gene-demo
-tar -xzf eg-64.0.0.tgz -C gene-demo --strip-components=1 \
-  package/index.html package/embed.js package/gencode-v50-hg38.json package/LICENSE.txt package/THIRD_PARTY_NOTICES.txt
+tar -xzf eg-64.1.0.tgz -C gene-demo --strip-components=1 \
+  package/index.html package/embed-basic.js package/gencode-v50-hg38.json package/LICENSE.txt package/THIRD_PARTY_NOTICES.txt
+mv gene-demo/embed-basic.js gene-demo/embed.js
 python3 -m http.server 8000 --bind 127.0.0.1 --directory gene-demo
 ```
+
+The example page imports `./embed.js`. The command above gives the Basic module that filename. For the standard viewer, extract `package/embed.js` directly and skip the rename.
 
 Visit [the local gene explorer](http://127.0.0.1:8000/). For your own site, copy `embed.js`, the [hub JSON](public/javascript/gencode-v50-hg38.json), `LICENSE.txt` and `THIRD_PARTY_NOTICES.txt` next to your page. Serve the files over HTTPS or localhost.
 
@@ -66,14 +80,14 @@ Visit [the local gene explorer](http://127.0.0.1:8000/). For your own site, copy
 </script>
 ```
 
-If your site uses a bundler, run `npm install @twlab/eg` and use `import { createBrowser } from "@twlab/eg/embed"`. For a single-page application, subscribe with `viewer.on("regionChange", callback)` and call the returned function to unsubscribe. Call `viewer.destroy()` when removing the viewer.
+If your site uses a bundler, run `npm install @twlab/eg` and use `import { createBrowser } from "@twlab/eg/embed/basic"`. For a single-page application, subscribe with `viewer.on("regionChange", callback)` and call the returned function to unsubscribe. Call `viewer.destroy()` when removing the viewer.
 
 ## React 18 or 19
 
 In an existing React app, run `npm install @twlab/eg`. Copy [the hub](public/javascript/gencode-v50-hg38.json) into your site's public directory. The example below assumes that directory is served at the site root.
 
 ```jsx
-import { GenomeViewer } from "@twlab/eg/viewer";
+import { GenomeViewer } from "@twlab/eg/viewer/basic";
 
 export function GenePanel({ position = "chr17:7660000-7690000" }) {
   return (
