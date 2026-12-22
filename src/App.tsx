@@ -23,6 +23,7 @@ export default function App() {
           <a href="./" aria-current={!full ? "page" : undefined}>React panel</a>
           <a href="?example=full" aria-current={full ? "page" : undefined}>Full React browser</a>
           <a href="./javascript/index.html">JavaScript</a>
+          <a href="./javascript/project.html">Local project ZIP</a>
           <a href="./iframe.html">HTML iframe</a>
         </nav>
       </header>
