@@ -23,7 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
-# The standalone runtime is copied from the pinned package.
+# Standalone modules and the local project example come from the pinned package.
 /public/javascript/embed.js
+/public/javascript/project.html
+/public/javascript/project.js
+/public/javascript/demo-genes.eg3.zip
 /public/javascript/LICENSE.txt
 /public/javascript/THIRD_PARTY_NOTICES.txt
